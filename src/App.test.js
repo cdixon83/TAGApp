@@ -169,3 +169,41 @@ test('keeps Listeria visible with a Game Over overlay when time runs out', () =>
   expect(screen.getByRole('button', { name: /play again/i })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: /tap a listeria/i })).not.toBeInTheDocument();
 });
+
+test('shows TAGle in the game picker and accepts a five-letter guess', () => {
+  jest.spyOn(Math, 'random').mockReturnValue(0);
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'TAGle' }));
+
+  expect(screen.getByRole('heading', { name: 'TAGle' })).toBeInTheDocument();
+  expect(screen.getByText('Guess the five-letter food safety word')).toBeInTheDocument();
+
+  fireEvent.keyDown(window, { key: 'a' });
+  fireEvent.keyDown(window, { key: 'p' });
+  fireEvent.keyDown(window, { key: 'r' });
+  fireEvent.keyDown(window, { key: 'o' });
+  fireEvent.keyDown(window, { key: 'n' });
+  fireEvent.keyDown(window, { key: 'Enter' });
+
+  expect(screen.getAllByRole('gridcell')).toHaveLength(30);
+  expect(screen.getByRole('grid')).toBeInTheDocument();
+  Math.random.mockRestore?.();
+});
+
+test('marks a correct TAGle answer and offers another game', () => {
+  jest.spyOn(Math, 'random').mockReturnValue(0);
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'TAGle' }));
+  for (const letter of 'ALERT') {
+    fireEvent.keyDown(window, { key: letter.toLowerCase() });
+  }
+  fireEvent.keyDown(window, { key: 'Enter' });
+
+  expect(screen.getByText('Excellent - you found ALERT!')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /play another tagle/i })).toBeInTheDocument();
+  expect(screen.getAllByRole('gridcell', { name: /correct/i })).toHaveLength(5);
+
+  Math.random.mockRestore?.();
+});

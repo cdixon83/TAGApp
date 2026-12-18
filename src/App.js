@@ -13,7 +13,202 @@ const HELP_PROMPT_THRESHOLDS = [
 ];
 const GAMES = [
   { id: 'listeria-dash', name: 'Listeria Dash' },
+  { id: 'tagle', name: 'TAGle' },
 ];
+
+const TAGLE_WORDS = [
+  'ALERT', 'APRON', 'ASSAY', 'AUDIT', 'BATCH', 'BERRY', 'BOARD', 'BRINE', 'BULGE', 'CHAIN',
+  'CHECK', 'CHILL', 'CIDER', 'CLEAN', 'COLOR', 'CROSS', 'CURED', 'DAIRY', 'DRAIN', 'DRIED',
+  'FLOUR', 'FRAUD', 'FRESH', 'FUNGI', 'FUZZY', 'GLASS', 'GLOVE', 'GRAVY', 'HONEY', 'JUICE',
+  'LABEL', 'LEAFY', 'LIMIT', 'MELON', 'METAL', 'MOLDY', 'MUSTY', 'OZONE', 'PLANT', 'PLATE',
+  'PRION', 'PROBE', 'READY', 'RINSE', 'RUSTY', 'SCRUB', 'SHELF', 'SIEVE', 'SLIMY', 'SMELL',
+  'SMOKE', 'SPICE', 'SPOIL', 'SPORE', 'STAFF', 'STALE', 'STAPH', 'STEAM', 'STONE', 'TOWEL',
+  'TOXIC', 'TOXIN', 'TRACE', 'TRAIN', 'VIRUS', 'WATER', 'WHEAT', 'YEAST',
+];
+
+function chooseTagleWord() {
+  return TAGLE_WORDS[Math.floor(Math.random() * TAGLE_WORDS.length)];
+}
+
+function scoreTagleGuess(answer, guess) {
+  const result = Array(5).fill('absent');
+  const remaining = {};
+
+  for (let index = 0; index < 5; index += 1) {
+    if (guess[index] === answer[index]) {
+      result[index] = 'correct';
+    } else {
+      remaining[answer[index]] = (remaining[answer[index]] || 0) + 1;
+    }
+  }
+
+  for (let index = 0; index < 5; index += 1) {
+    if (result[index] === 'correct') {
+      continue;
+    }
+    if (remaining[guess[index]] > 0) {
+      result[index] = 'present';
+      remaining[guess[index]] -= 1;
+    }
+  }
+
+  return result;
+}
+
+function TagleGame() {
+  const [answer, setAnswer] = useState(() => chooseTagleWord());
+  const [guesses, setGuesses] = useState([]);
+  const [currentGuess, setCurrentGuess] = useState('');
+  const [message, setMessage] = useState('Guess the five-letter food safety word');
+
+  const gameStatus = guesses.includes(answer)
+    ? 'won'
+    : guesses.length === 6
+      ? 'lost'
+      : 'playing';
+
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+      if (/^[a-zA-Z]$/.test(event.key)) {
+        setCurrentGuess((guess) => guess.length < 5 ? `${guess}${event.key.toUpperCase()}` : guess);
+      } else if (event.key === 'Backspace') {
+        setCurrentGuess((guess) => guess.slice(0, -1));
+      } else if (event.key === 'Enter') {
+        submitGuess();
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  });
+
+  function submitGuess() {
+    if (gameStatus !== 'playing') {
+      return;
+    }
+    if (currentGuess.length !== 5) {
+      setMessage('Enter a five-letter word');
+      return;
+    }
+    if (!/^[A-Z]{5}$/.test(currentGuess)) {
+      setMessage('Use letters only');
+      return;
+    }
+
+    setGuesses((previous) => [...previous, currentGuess]);
+    setCurrentGuess('');
+  }
+
+  useEffect(() => {
+    if (guesses.includes(answer)) {
+      setMessage(`Excellent - you found ${answer}!`);
+    } else if (guesses.length === 6) {
+      setMessage(`The word was ${answer}`);
+    }
+  }, [answer, guesses]);
+
+  function startNewGame() {
+    setAnswer(chooseTagleWord());
+    setGuesses([]);
+    setCurrentGuess('');
+    setMessage('Guess the five-letter food safety word');
+  }
+
+  const letterStates = {};
+  guesses.forEach((guess) => {
+    scoreTagleGuess(answer, guess).forEach((state, index) => {
+      const letter = guess[index];
+      if (state === 'correct'
+        || (state === 'present' && letterStates[letter] !== 'correct')
+        || !letterStates[letter]) {
+        letterStates[letter] = state;
+      }
+    });
+  });
+
+  const keyboardRows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+
+  return (
+    <section className="game-card tagle-card" aria-labelledby="tagle-title">
+      <header className="game-header tagle-header">
+        <p className="eyebrow">THE WORD GAME</p>
+        <h1 id="tagle-title">TAGle</h1>
+        <p className="game-description" role="status" aria-live="polite">{message}</p>
+      </header>
+
+      <div className="tagle-board" role="grid" aria-label="TAGle guesses">
+        {Array.from({ length: 6 }, (_, rowIndex) => {
+          const guess = guesses[rowIndex] || (rowIndex === guesses.length ? currentGuess : '');
+          const states = guesses[rowIndex] ? scoreTagleGuess(answer, guesses[rowIndex]) : [];
+          return (
+            <div className="tagle-row" role="row" key={rowIndex}>
+              {Array.from({ length: 5 }, (_, letterIndex) => {
+                const letter = guess[letterIndex] || '';
+                return (
+                  <div
+                    className={`tagle-tile${states[letterIndex] ? ` tile-${states[letterIndex]}` : ''}${letter ? ' tile-filled' : ''}`}
+                    role="gridcell"
+                    aria-label={letter ? `${letter}${states[letterIndex] ? ` ${states[letterIndex]}` : ''}` : `Row ${rowIndex + 1}, letter ${letterIndex + 1}`}
+                    key={letterIndex}
+                  >
+                    {letter}
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="tagle-keyboard" aria-label="On-screen keyboard">
+        {keyboardRows.map((row) => (
+          <div className="tagle-keyboard-row" key={row}>
+            {row.split('').map((letter) => (
+              <button
+                className={`tagle-key key-${letterStates[letter] || 'unused'}`}
+                type="button"
+                key={letter}
+                onClick={() => setCurrentGuess((guess) => guess.length < 5 ? `${guess}${letter}` : guess)}
+                disabled={gameStatus !== 'playing'}
+                aria-label={letter}
+              >
+                {letter}
+              </button>
+            ))}
+          </div>
+        ))}
+        <div className="tagle-keyboard-row tagle-keyboard-actions">
+          <button
+            className="tagle-key tagle-key-wide"
+            type="button"
+            onClick={submitGuess}
+            disabled={gameStatus !== 'playing'}
+          >
+            Enter
+          </button>
+          <button
+            className="tagle-key tagle-key-wide"
+            type="button"
+            onClick={() => setCurrentGuess((guess) => guess.slice(0, -1))}
+            disabled={gameStatus !== 'playing'}
+            aria-label="Delete"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+
+      {gameStatus !== 'playing' && (
+        <button className="game-button tagle-new-game" type="button" onClick={startNewGame}>
+          Play another TAGle <span aria-hidden="true">↗</span>
+        </button>
+      )}
+    </section>
+  );
+}
 
 function getRandomEmptyCells(count, occupiedCells = []) {
   const occupied = new Set(occupiedCells);
@@ -153,6 +348,13 @@ function App() {
             ))}
           </div>
         </section>
+      ) : selectedGame === 'tagle' ? (
+        <>
+          <TagleGame />
+          <button className="back-to-games tagle-back" type="button" onClick={() => setSelectedGame(null)}>
+            ← All TAG Games
+          </button>
+        </>
       ) : (
         <section className="game-card" aria-labelledby="game-title">
           <button className="back-to-games" type="button" onClick={() => setSelectedGame(null)}>

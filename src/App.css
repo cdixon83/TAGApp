@@ -369,6 +369,152 @@
   outline-offset: 3px;
 }
 
+.tagle-card {
+  max-width: 560px;
+  overflow: hidden;
+}
+
+.tagle-header {
+  padding-top: 0;
+}
+
+.tagle-header .game-description {
+  min-height: 18px;
+  margin-bottom: 8px;
+}
+
+.tagle-back {
+  position: fixed;
+  z-index: 3;
+  top: 16px;
+  right: 16px;
+}
+
+.tagle-board {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: clamp(3px, 1vmin, 6px);
+  width: min(72%, 330px);
+  max-height: 52%;
+  margin: 0 auto clamp(8px, 2vmin, 16px);
+  aspect-ratio: 5 / 6;
+}
+
+.tagle-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(3px, 1vmin, 6px);
+}
+
+.tagle-tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border: 2px solid #DBF0F0;
+  border-radius: clamp(5px, 1vmin, 8px);
+  background: #FFF;
+  color: #37526C;
+  font-size: clamp(18px, 5vmin, 34px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.tagle-tile.tile-filled {
+  border-color: #37526C;
+  animation: tile-pop 100ms ease-out;
+}
+
+.tagle-tile.tile-correct {
+  border-color: #3DA9AA;
+  background: #3DA9AA;
+  color: #FFF;
+}
+
+.tagle-tile.tile-present {
+  border-color: #FCB117;
+  background: #FCB117;
+  color: #37526C;
+}
+
+.tagle-tile.tile-absent {
+  border-color: #8EA1B2;
+  background: #8EA1B2;
+  color: #FFF;
+}
+
+.tagle-keyboard {
+  display: grid;
+  flex: 0 0 auto;
+  width: 100%;
+  gap: clamp(3px, 1vmin, 6px);
+}
+
+.tagle-keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(3px, 1vmin, 5px);
+}
+
+.tagle-key {
+  min-width: 0;
+  width: min(8.5%, 42px);
+  height: clamp(36px, 7vmin, 48px);
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #DBF0F0;
+  color: #37526C;
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(10px, 2.2vmin, 14px);
+  font-weight: 800;
+}
+
+.tagle-key:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.tagle-key.key-correct {
+  background: #3DA9AA;
+  color: #FFF;
+}
+
+.tagle-key.key-present {
+  background: #FCB117;
+}
+
+.tagle-key.key-absent {
+  background: #8EA1B2;
+  color: #FFF;
+}
+
+.tagle-key-wide {
+  width: min(24%, 112px);
+  background: #37526C;
+  color: #FFF;
+}
+
+.tagle-new-game {
+  margin-top: clamp(6px, 1.5vmin, 12px);
+}
+
+.tagle-key:focus-visible {
+  outline: 3px solid #FCB117;
+  outline-offset: 2px;
+}
+
+@keyframes tile-pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
 @media (max-width: 420px) {
   .game-card {
     padding-right: clamp(10px, 5vw, 22px);
