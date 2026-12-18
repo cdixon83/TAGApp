@@ -176,7 +176,7 @@ test('shows TAGle in the game picker and accepts a five-letter guess', () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'TAGle' }));
 
-  expect(screen.getByRole('heading', { name: 'TAGle' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'TAGle: Testing your Word Recall' })).toBeInTheDocument();
   expect(screen.getByText('Guess the five-letter food safety word')).toBeInTheDocument();
 
   fireEvent.keyDown(window, { key: 'a' });

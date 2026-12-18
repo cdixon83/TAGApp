@@ -135,7 +135,7 @@ function TagleGame() {
     <section className="game-card tagle-card" aria-labelledby="tagle-title">
       <header className="game-header tagle-header">
         <p className="eyebrow">THE WORD GAME</p>
-        <h1 id="tagle-title">TAGle</h1>
+        <h1 id="tagle-title">TAGle: Testing your Word Recall</h1>
         <p className="game-description" role="status" aria-live="polite">{message}</p>
       </header>
 
