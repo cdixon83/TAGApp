@@ -14,6 +14,7 @@ test('shows the game picker and launches Listeria Dash', () => {
   render(<App />);
 
   expect(screen.getByRole('heading', { name: 'Pick a TAG Game' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'TAGle: Testing your Word Recall' })).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Listeria Dash' }));
 
   expect(screen.getByRole('heading', { name: 'Listeria Dash' })).toBeInTheDocument();
@@ -174,9 +175,10 @@ test('shows TAGle in the game picker and accepts a five-letter guess', () => {
   jest.spyOn(Math, 'random').mockReturnValue(0);
   render(<App />);
 
-  fireEvent.click(screen.getByRole('button', { name: 'TAGle' }));
+  fireEvent.click(screen.getByRole('button', { name: 'TAGle: Testing your Word Recall' }));
 
-  expect(screen.getByRole('heading', { name: 'TAGle: Testing your Word Recall' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'TAGle' })).toBeInTheDocument();
+  expect(screen.getByText('Testing your Word Recall')).toBeInTheDocument();
   expect(screen.getByText('Guess the five-letter food safety word')).toBeInTheDocument();
 
   fireEvent.keyDown(window, { key: 'a' });
@@ -195,7 +197,7 @@ test('marks a correct TAGle answer and offers another game', () => {
   jest.spyOn(Math, 'random').mockReturnValue(0);
   render(<App />);
 
-  fireEvent.click(screen.getByRole('button', { name: 'TAGle' }));
+  fireEvent.click(screen.getByRole('button', { name: 'TAGle: Testing your Word Recall' }));
   for (const letter of 'ALERT') {
     fireEvent.keyDown(window, { key: letter.toLowerCase() });
   }

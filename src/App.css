@@ -378,6 +378,13 @@
   padding-top: 0;
 }
 
+.tagle-subtitle {
+  margin: 3px 0 0;
+  color: #3DA9AA;
+  font-size: clamp(13px, 3vmin, 18px);
+  font-weight: 700;
+}
+
 .tagle-header .game-description {
   min-height: 18px;
   margin-bottom: 8px;

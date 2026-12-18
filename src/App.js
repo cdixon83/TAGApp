@@ -13,7 +13,7 @@ const HELP_PROMPT_THRESHOLDS = [
 ];
 const GAMES = [
   { id: 'listeria-dash', name: 'Listeria Dash' },
-  { id: 'tagle', name: 'TAGle' },
+  { id: 'tagle', name: 'TAGle: Testing your Word Recall' },
 ];
 
 const TAGLE_WORDS = [
@@ -135,7 +135,8 @@ function TagleGame() {
     <section className="game-card tagle-card" aria-labelledby="tagle-title">
       <header className="game-header tagle-header">
         <p className="eyebrow">THE WORD GAME</p>
-        <h1 id="tagle-title">TAGle: Testing your Word Recall</h1>
+        <h1 id="tagle-title">TAGle</h1>
+        <p className="tagle-subtitle">Testing your Word Recall</p>
         <p className="game-description" role="status" aria-live="polite">{message}</p>
       </header>
 
