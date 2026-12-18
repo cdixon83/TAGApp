@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/TAGApp/static/css/main.259afd3b.css",
+    "main.js": "/TAGApp/static/js/main.23d08cce.js",
+    "static/js/453.887ab3cf.chunk.js": "/TAGApp/static/js/453.887ab3cf.chunk.js",
+    "index.html": "/TAGApp/index.html",
+    "main.259afd3b.css.map": "/TAGApp/static/css/main.259afd3b.css.map",
+    "main.23d08cce.js.map": "/TAGApp/static/js/main.23d08cce.js.map",
+    "453.887ab3cf.chunk.js.map": "/TAGApp/static/js/453.887ab3cf.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.259afd3b.css",
+    "static/js/main.23d08cce.js"
+  ]
+}
