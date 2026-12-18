@@ -329,7 +329,7 @@ function App() {
       {selectedGame === null ? (
         <section className="game-card game-picker" aria-labelledby="game-picker-title">
           <header className="game-header">
-            <img className="brand-logo" src="/tag-logo.jpeg" alt="The Acheson Group (TAG)" />
+            <img className="brand-logo" src="./tag-logo.jpeg" alt="The Acheson Group (TAG)" />
             <p className="eyebrow">THE ACHESON GROUP</p>
             <h1 id="game-picker-title">Pick a TAG Game</h1>
             <p className="game-description">Choose a game to play.</p>
@@ -361,7 +361,7 @@ function App() {
             ← All TAG Games
           </button>
           <header className="game-header">
-            <img className="brand-logo" src="/tag-logo.jpeg" alt="The Acheson Group (TAG)" />
+            <img className="brand-logo" src="./tag-logo.jpeg" alt="The Acheson Group (TAG)" />
             <p className="eyebrow">THE MICROBE GAME</p>
             <h1 id="game-title">Listeria Dash</h1>
             <p className="game-description">{statusMessage}</p>
@@ -394,7 +394,7 @@ function App() {
                   disabled={gameState !== 'playing' || showHelpPrompt}
                 >
                   {hasListeria && (
-                    <img className="listeria" src="/listeria.svg" alt="" />
+                    <img className="listeria" src="./listeria.svg" alt="" />
                   )}
                 </button>
               );
