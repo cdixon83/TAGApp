@@ -370,12 +370,11 @@
 }
 
 .tagle-card {
-  max-width: 560px;
   overflow: hidden;
 }
 
 .tagle-header {
-  padding-top: 0;
+  padding-top: clamp(24px, 7vmin, 48px);
 }
 
 .tagle-subtitle {
@@ -388,13 +387,6 @@
 .tagle-header .game-description {
   min-height: 18px;
   margin-bottom: 8px;
-}
-
-.tagle-back {
-  position: fixed;
-  z-index: 3;
-  top: 16px;
-  right: 16px;
 }
 
 .tagle-board {
@@ -499,6 +491,18 @@
 .tagle-key.key-absent {
   background: #8EA1B2;
   color: #FFF;
+}
+
+.tagle-key.key-help-excluded {
+  background: #8EA1B2;
+  color: #FFF;
+}
+
+.tagle-result-dialog p {
+  margin: 0 0 20px;
+  color: #37526C;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .tagle-key-wide {

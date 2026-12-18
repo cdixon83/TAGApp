@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
 afterEach(() => {
@@ -180,6 +180,11 @@ test('shows TAGle in the game picker and accepts a five-letter guess', () => {
   expect(screen.getByRole('heading', { name: 'TAGle' })).toBeInTheDocument();
   expect(screen.getByText('Testing your Word Recall')).toBeInTheDocument();
   expect(screen.getByText('Guess the five-letter food safety word')).toBeInTheDocument();
+  expect(screen.getByAltText('The Acheson Group (TAG)')).toBeInTheDocument();
+  const tagleGame = screen.getByRole('region', { name: 'TAGle' });
+  fireEvent.click(within(tagleGame).getByRole('button', { name: /all tag games/i }));
+  expect(screen.getByRole('heading', { name: 'Pick a TAG Game' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'TAGle: Testing your Word Recall' }));
 
   fireEvent.keyDown(window, { key: 'a' });
   fireEvent.keyDown(window, { key: 'p' });
@@ -193,7 +198,7 @@ test('shows TAGle in the game picker and accepts a five-letter guess', () => {
   Math.random.mockRestore?.();
 });
 
-test('marks a correct TAGle answer and offers another game', () => {
+test('shows the answer-specific winning statement without replacing the status line', () => {
   jest.spyOn(Math, 'random').mockReturnValue(0);
   render(<App />);
 
@@ -203,9 +208,76 @@ test('marks a correct TAGle answer and offers another game', () => {
   }
   fireEvent.keyDown(window, { key: 'Enter' });
 
-  expect(screen.getByText('Excellent - you found ALERT!')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /play another tagle/i })).toBeInTheDocument();
+  expect(screen.getByRole('alertdialog', { name: 'You got it!' })).toHaveTextContent(
+    'You acted on the recall ALERT within hours. TAG helped you pull the right product and keep customers safe.',
+  );
+  expect(screen.getByRole('status')).toHaveTextContent('Guess the five-letter food safety word');
   expect(screen.getAllByRole('gridcell', { name: /correct/i })).toHaveLength(5);
+  fireEvent.click(screen.getByRole('button', { name: 'Hooray!' }));
+  expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /play another tagle/i })).toBeInTheDocument();
+
+  Math.random.mockRestore?.();
+});
+
+test('shows the answer-specific losing statement after six incorrect guesses', () => {
+  jest.spyOn(Math, 'random').mockReturnValue(0);
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'TAGle: Testing your Word Recall' }));
+  for (const word of ['BERRY', 'APRON', 'CLEAN', 'WATER', 'TOXIN']) {
+    for (const letter of word) {
+      fireEvent.keyDown(window, { key: letter.toLowerCase() });
+    }
+    fireEvent.keyDown(window, { key: 'Enter' });
+  }
+  fireEvent.click(screen.getByRole('button', { name: 'No' }));
+  for (const letter of 'BRINE') {
+    fireEvent.keyDown(window, { key: letter.toLowerCase() });
+  }
+  fireEvent.keyDown(window, { key: 'Enter' });
+
+  expect(screen.getByRole('alertdialog', { name: 'Looks like you need some help' })).toHaveTextContent(
+    'You got a recall ALERT from a supplier. TAG can help you respond quickly and confidently.',
+  );
+  expect(screen.getByRole('status')).toHaveTextContent('Guess the five-letter food safety word');
+  fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
+  expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /play another tagle/i })).toBeInTheDocument();
+
+  Math.random.mockRestore?.();
+});
+
+test('offers TAG help on the last try and filters keyboard letters when accepted', () => {
+  jest.spyOn(Math, 'random').mockReturnValue(0);
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'TAGle: Testing your Word Recall' }));
+  for (const word of ['BERRY', 'APRON', 'CLEAN', 'WATER']) {
+    for (const letter of word) {
+      fireEvent.keyDown(window, { key: letter.toLowerCase() });
+    }
+    fireEvent.keyDown(window, { key: 'Enter' });
+  }
+  expect(screen.queryByRole('alertdialog', { name: 'Ask TAG for help' })).not.toBeInTheDocument();
+
+  for (const letter of 'TOXIN') {
+    fireEvent.keyDown(window, { key: letter.toLowerCase() });
+  }
+  fireEvent.keyDown(window, { key: 'Enter' });
+
+  expect(screen.getByRole('alertdialog', { name: 'Ask TAG for help' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Yes' }));
+
+  expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'B' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'A' })).toBeEnabled();
+
+  const finalRow = screen.getAllByRole('row')[5];
+  fireEvent.keyDown(window, { key: 'b' });
+  expect(finalRow.children[0]).toHaveAccessibleName('Row 6, letter 1');
+  fireEvent.keyDown(window, { key: 'l' });
+  expect(finalRow.children[0]).toHaveAccessibleName('L');
 
   Math.random.mockRestore?.();
 });

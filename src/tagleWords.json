@@ -1,0 +1,337 @@
+[
+  {
+    "word": "ALERT",
+    "winningStatement": "You acted on the recall ALERT within hours. TAG helped you pull the right product and keep customers safe.",
+    "losingStatement": "You got a recall ALERT from a supplier. TAG can help you respond quickly and confidently."
+  },
+  {
+    "word": "APRON",
+    "winningStatement": "Every APRON now stays on the hook outside the washroom. TAG helped you build hygiene habits that stick.",
+    "losingStatement": "You spotted a worker wearing their APRON into the washroom. TAG can help you build hygiene habits that stick."
+  },
+  {
+    "word": "ASSAY",
+    "winningStatement": "Your toxin ASSAY caught the problem before product shipped. TAG helped you trace the source and clear the next lot.",
+    "losingStatement": "Your toxin ASSAY came back positive. TAG can help you plan your next steps."
+  },
+  {
+    "word": "AUDIT",
+    "winningStatement": "You passed your third-party AUDIT with flying colors. TAG helped you close the gaps before the auditor arrived.",
+    "losingStatement": "You have a third-party AUDIT on the calendar. TAG can help you close gaps before the auditor arrives."
+  },
+  {
+    "word": "BATCH",
+    "winningStatement": "You pulled the BATCH in hours, not days. TAG helped you trace every case.",
+    "losingStatement": "You need to pull a BATCH off the market fast. TAG can help you trace where it went."
+  },
+  {
+    "word": "BERRY",
+    "winningStatement": "You checked your frozen BERRY lots and confirmed you were in the clear. TAG helped you assess your exposure fast.",
+    "losingStatement": "Your frozen BERRY supplier is linked to a hepatitis A outbreak. TAG can help you assess your exposure."
+  },
+  {
+    "word": "BRINE",
+    "winningStatement": "Your BRINE strength is validated to control pathogens. TAG helped you prove your process works.",
+    "losingStatement": "You're not sure your BRINE strength is controlling pathogens. TAG can help you validate your process."
+  },
+  {
+    "word": "BULGE",
+    "winningStatement": "You spotted the BULGE before cans left the plant. TAG helped you find and fix the root cause.",
+    "losingStatement": "You're seeing a BULGE in cans coming off the line. TAG can help you find the root cause."
+  },
+  {
+    "word": "CHAIN",
+    "winningStatement": "Your cold CHAIN held from plant to store. TAG helped you close the gaps that caused temperature breaks.",
+    "losingStatement": "You had a temperature break in your cold CHAIN. TAG can help you assess the product and close the gap."
+  },
+  {
+    "word": "CHECK",
+    "winningStatement": "Your food safety plan passed its CHECK before FDA ever arrived. TAG's gap assessment got you there.",
+    "losingStatement": "You want a CHECK on your food safety plan before FDA does one. TAG can help with a gap assessment."
+  },
+  {
+    "word": "CHILL",
+    "winningStatement": "Your blast CHILL step hits its temperature targets every time. TAG helped you fix your cooling process.",
+    "losingStatement": "Your blast CHILL step is missing its temperature targets. TAG can help you fix your cooling process."
+  },
+  {
+    "word": "CIDER",
+    "winningStatement": "Your CIDER meets Juice HACCP requirements. TAG helped you build the plan.",
+    "losingStatement": "You make unpasteurized CIDER. TAG can help you meet Juice HACCP requirements."
+  },
+  {
+    "word": "CLEAN",
+    "winningStatement": "Your equipment is truly CLEAN, and your swabs prove it. TAG helped strengthen your sanitation program.",
+    "losingStatement": "Your equipment looks CLEAN, but your swabs say otherwise. TAG can help strengthen your sanitation program."
+  },
+  {
+    "word": "COLOR",
+    "winningStatement": "You found out why the product COLOR was off. TAG helped you trace the cause and fix it.",
+    "losingStatement": "Your product COLOR looks off at the end of the line. TAG can help you find out why."
+  },
+  {
+    "word": "CROSS",
+    "winningStatement": "Your raw and ready-to-eat lines no longer CROSS paths. TAG helped you redesign the flow.",
+    "losingStatement": "Your raw and ready-to-eat lines CROSS paths in the plant. TAG can help you map and control the risk."
+  },
+  {
+    "word": "CURED",
+    "winningStatement": "Your CURED meats are validated as safe. TAG helped you prove your process.",
+    "losingStatement": "You produce CURED meats. TAG can help you validate your process for safety."
+  },
+  {
+    "word": "DAIRY",
+    "winningStatement": "Listeria in your DAIRY facility is under control. TAG helped you investigate and stop the spread.",
+    "losingStatement": "You found Listeria in your DAIRY facility. TAG can help you investigate and respond."
+  },
+  {
+    "word": "DRAIN",
+    "winningStatement": "You eliminated Listeria from your floor DRAIN. TAG helped you find and fix the source.",
+    "losingStatement": "You got a positive Listeria swab from a floor DRAIN. TAG can help you find and fix the source."
+  },
+  {
+    "word": "DRIED",
+    "winningStatement": "You confirmed your DRIED foods are safe from Salmonella. TAG helped you assess and control the real risk.",
+    "losingStatement": "You assumed your DRIED foods are too dry for Salmonella. TAG can help you assess the real risk."
+  },
+  {
+    "word": "FLOUR",
+    "winningStatement": "You made raw FLOUR safe for your ready-to-eat product. TAG helped you control the E. coli risk.",
+    "losingStatement": "You use raw FLOUR in a ready-to-eat product. TAG can help you control the E. coli risk."
+  },
+  {
+    "word": "FRAUD",
+    "winningStatement": "You stopped ingredient FRAUD before it reached your product. TAG helped you build a vulnerability assessment.",
+    "losingStatement": "You suspect FRAUD in an ingredient's origin or purity. TAG can help you build a food fraud vulnerability assessment."
+  },
+  {
+    "word": "FRESH",
+    "winningStatement": "Your FRESH product line launched with food safety built in. TAG was there from day one.",
+    "losingStatement": "You're launching a FRESH product line. TAG can help you build food safety in from day one."
+  },
+  {
+    "word": "FUNGI",
+    "winningStatement": "You tracked the FUNGI in your environmental monitoring to the source. TAG helped you eliminate it.",
+    "losingStatement": "You're finding FUNGI in your environmental monitoring results. TAG can help you track down the source."
+  },
+  {
+    "word": "FUZZY",
+    "winningStatement": "Nothing FUZZY is growing on your product anymore. TAG helped you investigate and stop the mold.",
+    "losingStatement": "You found something FUZZY growing on your product. TAG can help you investigate and decide on next steps."
+  },
+  {
+    "word": "GLASS",
+    "winningStatement": "Your GLASS breakage procedure worked exactly as planned. TAG helped you set it up.",
+    "losingStatement": "You found broken GLASS near an open product line. TAG can help you set up breakage procedures that hold up."
+  },
+  {
+    "word": "GLOVE",
+    "winningStatement": "No more pieces of GLOVE in finished product. TAG helped you tighten your foreign material controls.",
+    "losingStatement": "You found a piece of GLOVE in finished product. TAG can help you tighten your foreign material controls."
+  },
+  {
+    "word": "GRAVY",
+    "winningStatement": "Your GRAVY now cools fast enough to stay safe. TAG helped you control C. perfringens.",
+    "losingStatement": "You're cooling big batches of GRAVY too slowly. TAG can help you control C. perfringens."
+  },
+  {
+    "word": "HONEY",
+    "winningStatement": "Your new HONEY product launched with the labeling right. TAG helped you get it there.",
+    "losingStatement": "You're adding HONEY to a new product. TAG can help you get the labeling right."
+  },
+  {
+    "word": "JUICE",
+    "winningStatement": "Your JUICE is on retail shelves with a solid HACCP plan behind it. TAG helped you build it.",
+    "losingStatement": "You produce JUICE for retail. TAG can help you build a Juice HACCP plan."
+  },
+  {
+    "word": "LABEL",
+    "winningStatement": "Every allergen is on every LABEL. TAG helped you manage the recall and prevent the next one.",
+    "losingStatement": "You left an allergen off a LABEL. TAG can help you manage the recall and prevent the next one."
+  },
+  {
+    "word": "LEAFY",
+    "winningStatement": "Your LEAFY greens meet every retailer requirement. TAG helped you get there.",
+    "losingStatement": "You supply LEAFY greens to retailers. TAG can help you meet their food safety requirements."
+  },
+  {
+    "word": "LIMIT",
+    "winningStatement": "You caught the missed critical LIMIT and took the right corrective action. TAG showed you how.",
+    "losingStatement": "You missed a critical LIMIT at a CCP. TAG can help you take the right corrective action."
+  },
+  {
+    "word": "MELON",
+    "winningStatement": "Your MELON packing shed has Listeria under control. TAG helped you get it there.",
+    "losingStatement": "You pack MELON for retail. TAG can help you control Listeria in your packing shed."
+  },
+  {
+    "word": "METAL",
+    "winningStatement": "You found the METAL before it left the plant. TAG helped you trace the source and fix it for good.",
+    "losingStatement": "You found METAL in your product. TAG can help you trace the source and decide what to do next."
+  },
+  {
+    "word": "MOLDY",
+    "winningStatement": "No more MOLDY product on store shelves. TAG helped you find and fix the cause.",
+    "losingStatement": "Your customers are finding MOLDY product on store shelves. TAG can help you find the cause."
+  },
+  {
+    "word": "MUSTY",
+    "winningStatement": "The MUSTY odor complaints have stopped. TAG helped you find the cause.",
+    "losingStatement": "You're getting complaints about a MUSTY odor. TAG can help you investigate."
+  },
+  {
+    "word": "OZONE",
+    "winningStatement": "Your OZONE sanitation system is validated and working. TAG helped you prove it.",
+    "losingStatement": "You're considering OZONE for sanitation. TAG can help you validate that it works."
+  },
+  {
+    "word": "PLANT",
+    "winningStatement": "Your new PLANT is built for easy, effective cleaning. TAG helped with the hygienic design.",
+    "losingStatement": "You're building a new PLANT or renovating an old one. TAG can help with hygienic design."
+  },
+  {
+    "word": "PLATE",
+    "winningStatement": "Your lab PLATE counts are back where they belong. TAG helped you interpret the results and respond.",
+    "losingStatement": "Your lab PLATE counts are higher than expected. TAG can help you interpret the results and respond."
+  },
+  {
+    "word": "PRION",
+    "winningStatement": "You have clear answers on PRION risks in your beef supply. TAG helped you assess your supply chain.",
+    "losingStatement": "You source beef and have questions about PRION risks. TAG can help you assess your supply chain."
+  },
+  {
+    "word": "PROBE",
+    "winningStatement": "Your thermometer PROBE caught the undercooked product in time. TAG helped you decide what to do with it.",
+    "losingStatement": "Your thermometer PROBE reads below the required cook temperature. TAG can help you decide what to do with the product."
+  },
+  {
+    "word": "READY",
+    "winningStatement": "Your READY-to-eat foods have strong Listeria controls. TAG helped you build them.",
+    "losingStatement": "You make READY-to-eat foods. TAG can help you control Listeria."
+  },
+  {
+    "word": "RINSE",
+    "winningStatement": "Your final RINSE water quality is verified. TAG helped you assess and control the risk.",
+    "losingStatement": "Your final RINSE water quality is in question. TAG can help you assess the risk."
+  },
+  {
+    "word": "RUSTY",
+    "winningStatement": "Your RUSTY equipment has been repaired or replaced. TAG helped you prioritize what to fix first.",
+    "losingStatement": "You have RUSTY equipment on your production line. TAG can help you prioritize repairs and manage the risk."
+  },
+  {
+    "word": "SCRUB",
+    "winningStatement": "Your crews SCRUB every night, and the positives stopped coming back. TAG helped you find the gap.",
+    "losingStatement": "Your crews SCRUB every night, but positives keep coming back. TAG can help you find the gap."
+  },
+  {
+    "word": "SHELF",
+    "winningStatement": "You set a SHELF life you can stand behind. TAG helped with the shelf-life study.",
+    "losingStatement": "You need to set the SHELF life on a new product. TAG can help with shelf-life studies."
+  },
+  {
+    "word": "SIEVE",
+    "winningStatement": "You confirmed nothing got past the damaged SIEVE. TAG helped you assess the risk.",
+    "losingStatement": "You found a damaged SIEVE during inspection. TAG can help you assess what got through."
+  },
+  {
+    "word": "SLIMY",
+    "winningStatement": "The SLIMY biofilm buildup is gone. TAG helped you tackle it.",
+    "losingStatement": "You have SLIMY buildup on equipment that won't come off. TAG can help you tackle biofilms."
+  },
+  {
+    "word": "SMELL",
+    "winningStatement": "You traced the odd SMELL and made the right call on the batch. TAG helped you decide.",
+    "losingStatement": "You noticed an odd SMELL coming from a batch. TAG can help you decide whether it's safe to ship."
+  },
+  {
+    "word": "SMOKE",
+    "winningStatement": "You SMOKE fish with Listeria and C. botulinum under control. TAG helped you get there.",
+    "losingStatement": "You SMOKE fish at your facility. TAG can help you control Listeria and C. botulinum."
+  },
+  {
+    "word": "SPICE",
+    "winningStatement": "Your SPICE suppliers now pass their Salmonella tests. TAG helped you vet them.",
+    "losingStatement": "Your SPICE supplier is failing Salmonella tests. TAG can help you vet suppliers and manage the risk."
+  },
+  {
+    "word": "SPOIL",
+    "winningStatement": "Your product no longer starts to SPOIL before its best-before date. TAG helped you find out why.",
+    "losingStatement": "Your product is starting to SPOIL before its best-before date. TAG can help you find out why."
+  },
+  {
+    "word": "SPORE",
+    "winningStatement": "SPORE-forming bacteria no longer survive your process. TAG helped you control them.",
+    "losingStatement": "You have SPORE-forming bacteria surviving your process. TAG can help you control them."
+  },
+  {
+    "word": "STAFF",
+    "winningStatement": "Your new STAFF hit the line fully trained. TAG helped with food safety training.",
+    "losingStatement": "You have new STAFF starting on the line. TAG can help with food safety training."
+  },
+  {
+    "word": "STALE",
+    "winningStatement": "Your food safety plan is no longer STALE. TAG helped you refresh it.",
+    "losingStatement": "Your food safety plan is getting STALE. TAG can help you refresh it."
+  },
+  {
+    "word": "STAPH",
+    "winningStatement": "You stopped the STAPH problem at its source. TAG helped you strengthen hygiene practices.",
+    "losingStatement": "You traced a STAPH problem back to how your team handles product. TAG can help you strengthen hygiene practices."
+  },
+  {
+    "word": "STEAM",
+    "winningStatement": "Your STEAM process is validated. TAG helped you prove it works.",
+    "losingStatement": "You use STEAM to sanitize or cook. TAG can help you validate the process."
+  },
+  {
+    "word": "STONE",
+    "winningStatement": "You traced the STONE back to its source. TAG helped you handle the complaint and fix the root cause.",
+    "losingStatement": "You got a complaint about a STONE in a bag of beans. TAG can help with the complaint and the root cause."
+  },
+  {
+    "word": "TOWEL",
+    "winningStatement": "You swapped the reusable TOWEL for a better cleaning system. TAG helped you set it up.",
+    "losingStatement": "You clean with a reusable TOWEL. TAG can help you set up practices that don't spread bacteria."
+  },
+  {
+    "word": "TOXIC",
+    "winningStatement": "Your TOXIC chemicals are stored safely away from food contact surfaces. TAG helped set up your chemical controls.",
+    "losingStatement": "You store TOXIC chemicals near food contact surfaces. TAG can help you set up chemical controls."
+  },
+  {
+    "word": "TOXIN",
+    "winningStatement": "You caught the high TOXIN levels before the grain went into product. TAG helped you decide on next steps.",
+    "losingStatement": "Your grain tested over the limit for a TOXIN. TAG can help you decide on next steps."
+  },
+  {
+    "word": "TRACE",
+    "winningStatement": "You can TRACE any product back to its source within 24 hours. TAG helped you meet FSMA 204.",
+    "losingStatement": "You need to TRACE a product back to its source within 24 hours. TAG can help you meet FSMA 204."
+  },
+  {
+    "word": "TRAIN",
+    "winningStatement": "You managed to TRAIN your whole team on PCQI and FSMA requirements. TAG's courses got them there.",
+    "losingStatement": "You need to TRAIN your team on PCQI or FSMA requirements. TAG can help with courses built for food companies."
+  },
+  {
+    "word": "VIRUS",
+    "winningStatement": "You kept a stomach VIRUS out of your product. TAG helped you protect your product and your team.",
+    "losingStatement": "You have an employee out sick with a stomach VIRUS. TAG can help you protect your product and your team."
+  },
+  {
+    "word": "WATER",
+    "winningStatement": "Your agricultural WATER testing is done and compliant. TAG helped you meet produce safety rules.",
+    "losingStatement": "You have agricultural WATER testing on your to-do list. TAG can help you meet produce safety rules."
+  },
+  {
+    "word": "WHEAT",
+    "winningStatement": "You kept WHEAT out of products where it doesn't belong. TAG helped you tighten allergen controls.",
+    "losingStatement": "You found WHEAT where it shouldn't be. TAG can help you tighten allergen controls."
+  },
+  {
+    "word": "YEAST",
+    "winningStatement": "Your YEAST counts are back under control. TAG helped you find the cause.",
+    "losingStatement": "You're seeing YEAST counts climb in your product. TAG can help you find the cause."
+  }
+]

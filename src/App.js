@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import TAGLE_WORDS from './tagleWords.json';
 import './App.css';
 
 const GAME_LENGTH = 30;
@@ -14,16 +15,6 @@ const HELP_PROMPT_THRESHOLDS = [
 const GAMES = [
   { id: 'listeria-dash', name: 'Listeria Dash' },
   { id: 'tagle', name: 'TAGle: Testing your Word Recall' },
-];
-
-const TAGLE_WORDS = [
-  'ALERT', 'APRON', 'ASSAY', 'AUDIT', 'BATCH', 'BERRY', 'BOARD', 'BRINE', 'BULGE', 'CHAIN',
-  'CHECK', 'CHILL', 'CIDER', 'CLEAN', 'COLOR', 'CROSS', 'CURED', 'DAIRY', 'DRAIN', 'DRIED',
-  'FLOUR', 'FRAUD', 'FRESH', 'FUNGI', 'FUZZY', 'GLASS', 'GLOVE', 'GRAVY', 'HONEY', 'JUICE',
-  'LABEL', 'LEAFY', 'LIMIT', 'MELON', 'METAL', 'MOLDY', 'MUSTY', 'OZONE', 'PLANT', 'PLATE',
-  'PRION', 'PROBE', 'READY', 'RINSE', 'RUSTY', 'SCRUB', 'SHELF', 'SIEVE', 'SLIMY', 'SMELL',
-  'SMOKE', 'SPICE', 'SPOIL', 'SPORE', 'STAFF', 'STALE', 'STAPH', 'STEAM', 'STONE', 'TOWEL',
-  'TOXIC', 'TOXIN', 'TRACE', 'TRAIN', 'VIRUS', 'WATER', 'WHEAT', 'YEAST',
 ];
 
 function chooseTagleWord() {
@@ -55,25 +46,35 @@ function scoreTagleGuess(answer, guess) {
   return result;
 }
 
-function TagleGame() {
+function TagleGame({ onBack }) {
   const [answer, setAnswer] = useState(() => chooseTagleWord());
   const [guesses, setGuesses] = useState([]);
   const [currentGuess, setCurrentGuess] = useState('');
   const [message, setMessage] = useState('Guess the five-letter food safety word');
+  const [lastTryHelpDismissed, setLastTryHelpDismissed] = useState(false);
+  const [tagHelpUsed, setTagHelpUsed] = useState(false);
+  const [resultDialogDismissed, setResultDialogDismissed] = useState(false);
 
-  const gameStatus = guesses.includes(answer)
+  const gameStatus = guesses.includes(answer.word)
     ? 'won'
     : guesses.length === 6
       ? 'lost'
       : 'playing';
+  const showLastTryHelp = gameStatus === 'playing'
+    && guesses.length === 5
+    && !lastTryHelpDismissed;
 
   useEffect(() => {
     function handleKeyDown(event) {
-      if (event.ctrlKey || event.metaKey || event.altKey) {
+      if (event.ctrlKey || event.metaKey || event.altKey || showLastTryHelp) {
         return;
       }
       if (/^[a-zA-Z]$/.test(event.key)) {
-        setCurrentGuess((guess) => guess.length < 5 ? `${guess}${event.key.toUpperCase()}` : guess);
+        const letter = event.key.toUpperCase();
+        if (tagHelpUsed && !answer.word.includes(letter)) {
+          return;
+        }
+        setCurrentGuess((guess) => guess.length < 5 ? `${guess}${letter}` : guess);
       } else if (event.key === 'Backspace') {
         setCurrentGuess((guess) => guess.slice(0, -1));
       } else if (event.key === 'Enter') {
@@ -86,7 +87,7 @@ function TagleGame() {
   });
 
   function submitGuess() {
-    if (gameStatus !== 'playing') {
+    if (gameStatus !== 'playing' || showLastTryHelp) {
       return;
     }
     if (currentGuess.length !== 5) {
@@ -102,24 +103,29 @@ function TagleGame() {
     setCurrentGuess('');
   }
 
-  useEffect(() => {
-    if (guesses.includes(answer)) {
-      setMessage(`Excellent - you found ${answer}!`);
-    } else if (guesses.length === 6) {
-      setMessage(`The word was ${answer}`);
-    }
-  }, [answer, guesses]);
-
   function startNewGame() {
     setAnswer(chooseTagleWord());
     setGuesses([]);
     setCurrentGuess('');
     setMessage('Guess the five-letter food safety word');
+    setLastTryHelpDismissed(false);
+    setTagHelpUsed(false);
+    setResultDialogDismissed(false);
+  }
+
+  function askTagForHelp() {
+    setTagHelpUsed(true);
+    setLastTryHelpDismissed(true);
+    setMessage('TAG has greyed out letters that are not in the answer');
+  }
+
+  function dismissLastTryHelp() {
+    setLastTryHelpDismissed(true);
   }
 
   const letterStates = {};
   guesses.forEach((guess) => {
-    scoreTagleGuess(answer, guess).forEach((state, index) => {
+    scoreTagleGuess(answer.word, guess).forEach((state, index) => {
       const letter = guess[index];
       if (state === 'correct'
         || (state === 'present' && letterStates[letter] !== 'correct')
@@ -133,6 +139,10 @@ function TagleGame() {
 
   return (
     <section className="game-card tagle-card" aria-labelledby="tagle-title">
+      <img className="brand-logo" src="./tag-logo.jpeg" alt="The Acheson Group (TAG)" />
+      <button className="back-to-games" type="button" onClick={onBack}>
+        ← All TAG Games
+      </button>
       <header className="game-header tagle-header">
         <p className="eyebrow">THE WORD GAME</p>
         <h1 id="tagle-title">TAGle</h1>
@@ -143,7 +153,7 @@ function TagleGame() {
       <div className="tagle-board" role="grid" aria-label="TAGle guesses">
         {Array.from({ length: 6 }, (_, rowIndex) => {
           const guess = guesses[rowIndex] || (rowIndex === guesses.length ? currentGuess : '');
-          const states = guesses[rowIndex] ? scoreTagleGuess(answer, guesses[rowIndex]) : [];
+          const states = guesses[rowIndex] ? scoreTagleGuess(answer.word, guesses[rowIndex]) : [];
           return (
             <div className="tagle-row" role="row" key={rowIndex}>
               {Array.from({ length: 5 }, (_, letterIndex) => {
@@ -167,18 +177,21 @@ function TagleGame() {
       <div className="tagle-keyboard" aria-label="On-screen keyboard">
         {keyboardRows.map((row) => (
           <div className="tagle-keyboard-row" key={row}>
-            {row.split('').map((letter) => (
-              <button
-                className={`tagle-key key-${letterStates[letter] || 'unused'}`}
-                type="button"
-                key={letter}
-                onClick={() => setCurrentGuess((guess) => guess.length < 5 ? `${guess}${letter}` : guess)}
-                disabled={gameStatus !== 'playing'}
-                aria-label={letter}
-              >
-                {letter}
-              </button>
-            ))}
+            {row.split('').map((letter) => {
+              const isExcludedByHelp = tagHelpUsed && !answer.word.includes(letter);
+              return (
+                <button
+                  className={`tagle-key key-${letterStates[letter] || 'unused'}${isExcludedByHelp ? ' key-help-excluded' : ''}`}
+                  type="button"
+                  key={letter}
+                  onClick={() => setCurrentGuess((guess) => guess.length < 5 ? `${guess}${letter}` : guess)}
+                  disabled={gameStatus !== 'playing' || showLastTryHelp || isExcludedByHelp}
+                  aria-label={letter}
+                >
+                  {letter}
+                </button>
+              );
+            })}
           </div>
         ))}
         <div className="tagle-keyboard-row tagle-keyboard-actions">
@@ -186,7 +199,7 @@ function TagleGame() {
             className="tagle-key tagle-key-wide"
             type="button"
             onClick={submitGuess}
-            disabled={gameStatus !== 'playing'}
+            disabled={gameStatus !== 'playing' || showLastTryHelp}
           >
             Enter
           </button>
@@ -194,7 +207,7 @@ function TagleGame() {
             className="tagle-key tagle-key-wide"
             type="button"
             onClick={() => setCurrentGuess((guess) => guess.slice(0, -1))}
-            disabled={gameStatus !== 'playing'}
+            disabled={gameStatus !== 'playing' || showLastTryHelp}
             aria-label="Delete"
           >
             Delete
@@ -206,6 +219,54 @@ function TagleGame() {
         <button className="game-button tagle-new-game" type="button" onClick={startNewGame}>
           Play another TAGle <span aria-hidden="true">↗</span>
         </button>
+      )}
+
+      {gameStatus !== 'playing' && !resultDialogDismissed && (
+        <div className="modal-backdrop">
+          <section
+            className="help-dialog clean-dialog tagle-result-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="tagle-result-title"
+            aria-describedby="tagle-result-statement"
+          >
+            {gameStatus === 'won' && <div className="celebration-icon" aria-hidden="true">🎉</div>}
+            <h2 id="tagle-result-title">
+              {gameStatus === 'won' ? 'You got it!' : 'Looks like you need some help'}
+            </h2>
+            <p id="tagle-result-statement">
+              {gameStatus === 'won' ? answer.winningStatement : answer.losingStatement}
+            </p>
+            <button
+              className="help-button help-button-yes"
+              type="button"
+              onClick={() => setResultDialogDismissed(true)}
+            >
+              {gameStatus === 'won' ? 'Hooray!' : 'Got it'}
+            </button>
+          </section>
+        </div>
+      )}
+
+      {showLastTryHelp && (
+        <div className="modal-backdrop help-backdrop">
+          <section
+            className="help-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="tagle-help-title"
+          >
+            <h2 id="tagle-help-title">Ask TAG for help</h2>
+            <div className="help-dialog-actions">
+              <button className="help-button help-button-yes" type="button" onClick={askTagForHelp}>
+                Yes
+              </button>
+              <button className="help-button" type="button" onClick={dismissLastTryHelp}>
+                No
+              </button>
+            </div>
+          </section>
+        </div>
       )}
     </section>
   );
@@ -350,12 +411,7 @@ function App() {
           </div>
         </section>
       ) : selectedGame === 'tagle' ? (
-        <>
-          <TagleGame />
-          <button className="back-to-games tagle-back" type="button" onClick={() => setSelectedGame(null)}>
-            ← All TAG Games
-          </button>
-        </>
+        <TagleGame onBack={() => setSelectedGame(null)} />
       ) : (
         <section className="game-card" aria-labelledby="game-title">
           <button className="back-to-games" type="button" onClick={() => setSelectedGame(null)}>
@@ -415,7 +471,7 @@ function App() {
           <p className="how-to-play">Tap the cartoon Listeria to move it from your equipment. Can you get your plant clean in time?</p>
         </section>
       )}
-      <p className="footer-note">A little microbe hunt, one tap at a time.</p>
+      <p className="footer-note">TAG, you're it. Serious about food safety. Not about games.</p>
       {showHelpPrompt && (
         <div className="modal-backdrop help-backdrop">
           <section
